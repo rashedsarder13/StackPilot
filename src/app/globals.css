@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #12202a;
+  --ink-soft: #3a4a56;
+  --paper: #f4f7f5;
+  --paper-elevated: #ffffff;
+  --line: #d5e0da;
+  --teal: #0f766e;
+  --teal-deep: #0b5a54;
+  --teal-soft: #d9efe9;
+  --amber: #c9782a;
+  --amber-soft: #f3e2cc;
+  --danger: #9b3b2e;
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-paper-elevated: var(--paper-elevated);
+  --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-soft: var(--teal-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --font-sans: var(--font-sora);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #d9efe9 0%, transparent 55%),
+    radial-gradient(900px 420px at 90% 0%, #f3e2cc 0%, transparent 50%),
+    linear-gradient(180deg, #f7faf8 0%, #eef3f0 100%);
+  color: var(--foreground);
+  font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--teal-soft);
+  color: var(--ink);
+}
+
+.sp-container {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.sp-panel {
+  background: color-mix(in oklab, white 88%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.sp-grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black 30%, transparent 95%);
+}
